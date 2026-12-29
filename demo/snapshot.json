@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "health": {
+    "status": "ok",
+    "database": "ok"
+  },
+  "sources": [
+    {
+      "id": "synthetic-desk",
+      "name": "Synthetic Desk",
+      "category": "demo",
+      "discovery_url": "http://fixtures:8080/feed.xml",
+      "enabled": true,
+      "config": {
+        "article_url_patterns": [
+          "http://fixtures:8080/news/*"
+        ]
+      },
+      "created_at": "2026-12-29T06:23:46.976856Z",
+      "updated_at": "2026-12-29T06:23:46.976861Z"
+    }
+  ],
+  "runs": [
+    {
+      "run_id": "d0bae553-5848-4805-9a4a-5bccc82c208f",
+      "status": "success",
+      "source_url": "http://fixtures:8080/replay.xml",
+      "source_id": "synthetic-desk",
+      "created_at": "2026-12-29T06:24:13.036313Z",
+      "started_at": "2026-12-29T06:24:13.387582Z",
+      "finished_at": "2026-12-29T06:24:13.438516Z",
+      "source_count": 1,
+      "url_count": 1,
+      "success_count": 0,
+      "duplicate_count": 1,
+      "failure_count": 0,
+      "error_message": null
+    },
+    {
+      "run_id": "fe80a7a3-e554-47f7-a66b-75ecc1a22015",
+      "status": "success",
+      "source_url": "http://fixtures:8080/feed.xml",
+      "source_id": "synthetic-desk",
+      "created_at": "2026-12-29T06:24:09.474394Z",
+      "started_at": "2026-12-29T06:24:09.966229Z",
+      "finished_at": "2026-12-29T06:24:12.580276Z",
+      "source_count": 1,
+      "url_count": 5,
+      "success_count": 3,
+      "duplicate_count": 2,
+      "failure_count": 0,
+      "error_message": null
+    }
+  ],
+  "attempts": {
+    "d0bae553-5848-4805-9a4a-5bccc82c208f": [
+      {
+        "attempt_id": "26b645e9-5595-4fe9-9102-bda93e21362e",
+        "run_id": "d0bae553-5848-4805-9a4a-5bccc82c208f",
+        "article_id": "12416d96-5817-41ec-9695-5b6df115bba8",
+        "source_id": "synthetic-desk",
+        "url": "http://fixtures:8080/news/repair-library?utm_medium=replay#notes",
+        "normalized_url": "http://fixtures:8080/news/repair-library",
+        "status": "duplicate_url",
+        "http_status": null,
+        "error_message": null,
+        "started_at": "2026-12-29T06:24:13.435018Z",
+        "finished_at": "2026-12-29T06:24:13.435022Z",
+        "article_title": "Cedar Bay opens a repair library",
+        "article_status": "success",
+        "matched_url": "http://fixtures:8080/news/repair-library?utm_source=first",
+        "matched_canonical_url": null,
+        "has_content_hash": true,
+        "ingest_source": "rss_content"
+      }
+    ],
+    "fe80a7a3-e554-47f7-a66b-75ecc1a22015": [
+      {
+        "attempt_id": "b1429747-3a33-4b19-90e8-8010a4e9c1cb",
+        "run_id": "fe80a7a3-e554-47f7-a66b-75ecc1a22015",
+        "article_id": "12416d96-5817-41ec-9695-5b6df115bba8",
+        "source_id": "synthetic-desk",
+        "url": "http://fixtures:8080/news/repair-library?utm_source=first",
+        "normalized_url": "http://fixtures:8080/news/repair-library",
+        "status": "success",
+        "http_status": null,
+        "error_message": null,
+        "started_at": "2026-12-29T06:24:10.281650Z",
+        "finished_at": "2026-12-29T06:24:10.289506Z",
+        "article_title": "Cedar Bay opens a repair library",
+        "article_status": "success",
+        "matched_url": "http://fixtures:8080/news/repair-library?utm_source=first",
+        "matched_canonical_url": null,
+        "has_content_hash": true,
+        "ingest_source": "rss_content"
+      },
+      {
+        "attempt_id": "2825c61e-8971-4e3b-aecc-8cc9cbebda4e",
+        "run_id": "fe80a7a3-e554-47f7-a66b-75ecc1a22015",
+        "article_id": "12416d96-5817-41ec-9695-5b6df115bba8",
+        "source_id": "synthetic-desk",
+        "url": "http://fixtures:8080/news/repair-library-mirror",
+        "normalized_url": "http://fixtures:8080/news/repair-library-mirror",
+        "status": "duplicate_content",
+        "http_status": null,
+        "error_message": null,
+        "started_at": "2026-12-29T06:24:10.296337Z",
+        "finished_at": "2026-12-29T06:24:10.296343Z",
+        "article_title": "Cedar Bay opens a repair library",
+        "article_status": "success",
+        "matched_url": "http://fixtures:8080/news/repair-library?utm_source=first",
+        "matched_canonical_url": null,
+        "has_content_hash": true,
+        "ingest_source": "rss_content"
+      },
+      {
+        "attempt_id": "a5aa25de-3361-47af-823d-85cc6c87298a",
+        "run_id": "fe80a7a3-e554-47f7-a66b-75ecc1a22015",
+        "article_id": "de03c5b2-3b2c-4d3f-be5a-82ba90d1a789",
+        "source_id": "synthetic-desk",
+        "url": "http://fixtures:8080/news/pollinator-route.html",
+        "normalized_url": "http://fixtures:8080/news/pollinator-route.html",
+        "status": "success",
+        "http_status": null,
+        "error_message": null,
+        "started_at": "2026-12-29T06:24:12.562493Z",
+        "finished_at": "2026-12-29T06:24:12.569001Z",
+        "article_title": "Cedar Bay maps a pollinator route",
+        "article_status": "success",
+        "matched_url": "http://fixtures:8080/news/pollinator-route.html",
+        "matched_canonical_url": "http://fixtures:8080/news/pollinator-route.html",
+        "has_content_hash": true,
+        "ingest_source": null
+      },
+      {
+        "attempt_id": "6fd74165-5692-4af0-961b-c4e524b2c685",
+        "run_id": "fe80a7a3-e554-47f7-a66b-75ecc1a22015",
+        "article_id": "de03c5b2-3b2c-4d3f-be5a-82ba90d1a789",
+        "source_id": "synthetic-desk",
+        "url": "http://fixtures:8080/news/pollinator-route-print.html",
+        "normalized_url": "http://fixtures:8080/news/pollinator-route-print.html",
+        "status": "duplicate_content",
+        "http_status": null,
+        "error_message": null,
+        "started_at": "2026-12-29T06:24:12.572973Z",
+        "finished_at": "2026-12-29T06:24:12.572977Z",
+        "article_title": "Cedar Bay maps a pollinator route",
+        "article_status": "success",
+        "matched_url": "http://fixtures:8080/news/pollinator-route.html",
+        "matched_canonical_url": "http://fixtures:8080/news/pollinator-route.html",
+        "has_content_hash": true,
+        "ingest_source": null
+      },
+      {
+        "attempt_id": "605af357-69c9-42e1-b7cb-22be69887c6c",
+        "run_id": "fe80a7a3-e554-47f7-a66b-75ecc1a22015",
+        "article_id": "d0a32cd8-31f9-4e38-926f-bd5c02832a82",
+        "source_id": "synthetic-desk",
+        "url": "http://fixtures:8080/news/short-notice.html",
+        "normalized_url": "http://fixtures:8080/news/short-notice.html",
+        "status": "success",
+        "http_status": null,
+        "error_message": null,
+        "started_at": "2026-12-29T06:24:12.574659Z",
+        "finished_at": "2026-12-29T06:24:12.577670Z",
+        "article_title": "Cedar Bay notice",
+        "article_status": "low_quality",
+        "matched_url": "http://fixtures:8080/news/short-notice.html",
+        "matched_canonical_url": null,
+        "has_content_hash": false,
+        "ingest_source": null
+      }
+    ]
+  },
+  "articles": [
+    {
+      "article_id": "d0a32cd8-31f9-4e38-926f-bd5c02832a82",
+      "source_id": "synthetic-desk",
+      "url": "http://fixtures:8080/news/short-notice.html",
+      "normalized_url": "http://fixtures:8080/news/short-notice.html",
+      "canonical_url": null,
+      "domain": "fixtures",
+      "title": "Cedar Bay notice",
+      "published_at": null,
+      "crawled_at": "2026-12-29T06:24:12.576441Z",
+      "last_seen_at": "2026-12-29T06:24:12.576444Z",
+      "markdown": "The fictional Cedar Bay noticeboard will carry the spring repair schedule once volunteers finish checking the tool lockers. The paper copy at the library desk will be updated on the same day.\n",
+      "content_hash": null,
+      "status": "low_quality",
+      "metadata": {}
+    },
+    {
+      "article_id": "de03c5b2-3b2c-4d3f-be5a-82ba90d1a789",
+      "source_id": "synthetic-desk",
+      "url": "http://fixtures:8080/news/pollinator-route.html",
+      "normalized_url": "http://fixtures:8080/news/pollinator-route.html",
+      "canonical_url": "http://fixtures:8080/news/pollinator-route.html",
+      "domain": "fixtures",
+      "title": "Cedar Bay maps a pollinator route",
+      "published_at": "2026-09-06T11:00:00Z",
+      "crawled_at": "2026-12-29T06:24:12.567394Z",
+      "last_seen_at": "2026-12-29T06:24:12.572949Z",
+      "markdown": "# Cedar Bay maps a pollinator route\nIn fictional Cedar Bay, student volunteers drew a walking route between six small gardens. Each stop includes a panel explaining which insects visit the plants in early spring, how to tell a hoverfly from a bee, and when to watch without disturbing the garden.\nThe team will update the panels after each season. For the first month, they will also keep a paper field notebook by the library entrance so walkers can record observations without signing up for an account.\n",
+      "content_hash": "sha256:efa8d058ae60810ba8e0aece4f2705222c3a9eabfc22189ad00c4fde49429f7d",
+      "status": "success",
+      "metadata": {}
+    },
+    {
+      "article_id": "12416d96-5817-41ec-9695-5b6df115bba8",
+      "source_id": "synthetic-desk",
+      "url": "http://fixtures:8080/news/repair-library?utm_source=first",
+      "normalized_url": "http://fixtures:8080/news/repair-library",
+      "canonical_url": null,
+      "domain": "fixtures",
+      "title": "Cedar Bay opens a repair library",
+      "published_at": "2026-09-05T09:00:00Z",
+      "crawled_at": "2026-12-29T06:24:10.286585Z",
+      "last_seen_at": "2026-12-29T06:24:13.434983Z",
+      "markdown": "The fictional Cedar Bay repair library began lending hand tools this spring. Volunteers catalogued each item, photographed its condition, and wrote simple instructions for the first-time borrowers.\n\nEvery returning borrower can leave a repair note. The notes stay with the tools, so visitors can compare approaches to mending lamps, replacing loose hinges, and patching torn bags.",
+      "content_hash": "sha256:f1673bef2a48af44d9813a56d116a295db115d2517a5b183f45251ba21dbd6f3",
+      "status": "success",
+      "metadata": {
+        "ingest_source": "rss_content"
+      }
+    }
+  ]
+}
