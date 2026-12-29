@@ -1,6 +1,6 @@
 [project]
 name = "crawler-ai-news-api"
-version = "0.1.0"
+version = "1.0.0"
 description = "An RSS and article ingestion service with a reproducible local demo."
 readme = "README.md"
 requires-python = ">=3.12"
