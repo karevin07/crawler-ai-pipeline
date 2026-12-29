@@ -1,0 +1,115 @@
+x-crawler-environment: &crawler-environment
+  DATABASE_URL: postgresql+asyncpg://crawler:crawler@db:5432/crawler_ai_demo
+  REDIS_URL: redis://redis:6379
+  LOCAL_FIXTURE_ORIGIN: http://fixtures:8080
+  ALLOW_PRIVATE_NETWORKS: "false"
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: crawler
+      POSTGRES_PASSWORD: crawler
+      POSTGRES_DB: crawler_ai_demo
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "crawler", "-d", "crawler_ai_demo"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  fixtures:
+    image: python:3.12-slim-bookworm
+    command: ["python", "-m", "http.server", "8080", "--directory", "/fixtures"]
+    volumes:
+      - ./demo/fixtures:/fixtures:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8080/feed.xml', timeout=2).close()"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      target: runtime
+    image: "${COMPOSE_PROJECT_NAME}-app:local"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      fixtures:
+        condition: service_healthy
+    environment:
+      <<: *crawler-environment
+      API_TOKENS: ${API_TOKENS:-}
+      ALLOW_ANONYMOUS: "false"
+    networks: [default, ingress]
+    ports:
+      - "127.0.0.1:${API_PORT:-8765}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
+      interval: 2s
+      timeout: 3s
+      retries: 25
+
+  worker:
+    image: "${COMPOSE_PROJECT_NAME}-app:local"
+    pull_policy: never
+    depends_on:
+      api:
+        condition: service_healthy
+    environment: *crawler-environment
+    command: ["arq", "crawler_ai.worker.WorkerSettings"]
+
+  dashboard:
+    build:
+      context: .
+      target: dashboard
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      CRAWLER_API_URL: http://api:8000
+      API_TOKENS: ${API_TOKENS:-}
+      DEMO_FIXTURES_ORIGIN: http://fixtures:8080
+      DEMO_SOURCE_ID: synthetic-desk
+    networks: [default, ingress]
+    ports:
+      - "127.0.0.1:${DASHBOARD_PORT:-8501}:8501"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8501/_stcore/health', timeout=2).close()"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+
+  test:
+    profiles: ["test"]
+    build:
+      context: .
+      target: test
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      TEST_DATABASE_URL: postgresql+asyncpg://crawler:crawler@db:5432/crawler_ai_test
+
+networks:
+  default:
+    internal: true
+  ingress: {}
+
+volumes:
+  postgres_data:

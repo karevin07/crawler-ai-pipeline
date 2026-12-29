@@ -1,0 +1,6 @@
+sources:
+  - id: synthetic-desk
+    name: Synthetic Desk
+    category: demo
+    discovery_url: http://fixtures:8080/feed.xml
+    article_url_patterns: ["http://fixtures:8080/news/*"]

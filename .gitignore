@@ -1,0 +1,70 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# uv
+.uv-cache/
+
+# Build and packaging artifacts
+build/
+dist/
+*.egg-info/
+*.egg
+
+# FastAPI / local server runtime
+*.pid
+*.log
+logs/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+!.env.example
+!.env.*.example
+
+# Local databases and generated data
+*.db
+*.sqlite
+*.sqlite3
+data/
+storage/
+outputs/
+downloads/
+
+# Crawl/browser artifacts
+.crawl4ai/
+playwright-report/
+test-results/
+screenshots/
+!docs/screenshots/
+
+# IDE/editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local Streamlit credentials
+.streamlit/secrets.toml
