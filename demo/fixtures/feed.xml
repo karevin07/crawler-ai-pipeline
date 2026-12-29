@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Synthetic Desk</title>
+    <link>http://fixtures:8080/</link>
+    <description>Fictional articles for the crawler demo</description>
+    <item>
+      <title>Cedar Bay opens a repair library</title>
+      <link>http://fixtures:8080/news/repair-library?utm_source=first</link>
+      <pubDate>Sat, 05 Sep 2026 09:00:00 GMT</pubDate>
+      <content:encoded><![CDATA[<p>The fictional Cedar Bay repair library began lending hand tools this spring. Volunteers catalogued each item, photographed its condition, and wrote simple instructions for the first-time borrowers.</p>
+<p>Every returning borrower can leave a repair note. The notes stay with the tools, so visitors can compare approaches to mending lamps, replacing loose hinges, and patching torn bags.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Repair library bulletin mirror</title>
+      <link>http://fixtures:8080/news/repair-library-mirror</link>
+      <content:encoded><![CDATA[<p>The fictional Cedar Bay repair library began lending hand tools this spring. Volunteers catalogued each item, photographed its condition, and wrote simple instructions for the first-time borrowers.</p>
+<p>Every returning borrower can leave a repair note. The notes stay with the tools, so visitors can compare approaches to mending lamps, replacing loose hinges, and patching torn bags.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Cedar Bay maps a pollinator route</title>
+      <link>http://fixtures:8080/news/pollinator-route.html</link>
+      <pubDate>Sun, 06 Sep 2026 11:00:00 GMT</pubDate>
+      <description>Read the full article.</description>
+    </item>
+    <item>
+      <title>Pollinator route alternate page</title>
+      <link>http://fixtures:8080/news/pollinator-route-print.html</link>
+    </item>
+    <item>
+      <title>Cedar Bay notice</title>
+      <link>http://fixtures:8080/news/short-notice.html</link>
+    </item>
+  </channel>
+</rss>

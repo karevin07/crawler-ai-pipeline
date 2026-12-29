@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Synthetic Desk replay</title>
+    <link>http://fixtures:8080/</link>
+    <description>A second feed that links to an earlier article</description>
+    <item>
+      <title>Cedar Bay opens a repair library</title>
+      <link>http://fixtures:8080/news/repair-library?utm_medium=replay#notes</link>
+    </item>
+  </channel>
+</rss>
