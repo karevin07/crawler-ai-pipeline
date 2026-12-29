@@ -4,6 +4,13 @@ Crawler AI turns RSS entries and article pages into a searchable dataset. The de
 follows a fictional community newsletter as it publishes an article in RSS, links to
 a full web page, republishes both stories, and posts a notice too short to fingerprint.
 
+> [**Live Demo (Streamlit Community Cloud)**](https://crawler-ai-pipeline-le3mgc95j6x5scqcfnuqux.streamlit.app/)
+>
+> Explore the offline synthetic snapshot across four dashboard tabs and try all
+> three dedupe lookups by normalized URL, canonical URL, and content fingerprint.
+> To run Crawl4AI, Redis, and PostgreSQL locally, follow the Docker Compose
+> steps in **Run the demo** below.
+
 ## Pipeline dashboard
 
 Browse run outcomes, inspect dedupe and quality decisions, and read the stored
