@@ -1,5 +1,7 @@
 # Crawler AI
 
+**English** | [繁體中文](README.zh-TW.md)
+
 Crawler AI turns RSS entries and article pages into a searchable dataset. The demo
 follows a fictional community newsletter as it publishes an article in RSS, links to
 a full web page, republishes both stories, and posts a notice too short to fingerprint.
